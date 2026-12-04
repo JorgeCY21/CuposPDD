@@ -15,6 +15,8 @@ Aplicación local para organizar reservas en talleres universitarios. Desarrolla
 
 Los nombres y talleres precargados son ficticios. Los datos de trabajo se generan en `data/cupos.tsv`; no se incluyen en Git. No se agregan cuentas ni autenticación: es una demostración académica para un organizador en su equipo.
 
+La iteración 3 simplifica la interfaz con navegación superior, texto principal de 16 px, auxiliares de al menos 14 px y controles de al menos 44 px de alto. En pantallas estrechas las reservas se presentan como registros apilados. Se midieron las vistas a 320, 390, 768, 1024 y 1440 px; resultados en `evidencias/iteracion3_interfaz.md`. No se oculta el desbordamiento del documento mediante overflow-x:hidden/clip.
+
 ## Ejecutar en Windows
 
 Requisitos: Rustup, herramientas de enlace C++, Rust `1.100.0-x86_64-pc-windows-msvc` y Verus `0.2026.11.29.f823b28` en `tools/verus-x86-win`.
@@ -35,6 +37,7 @@ Abrir http://127.0.0.1:8080. El script verifica y compila antes de iniciar. Ctrl
 | --- | --- |
 | Intención y decisiones de la primera versión | `docs/01-intencion.md` |
 | Nueva intención y propiedades de la iteración 2 | `docs/02-iteracion-reservas.md` |
+| Criterios y validación empírica de legibilidad | `docs/03-iteracion-legibilidad.md` |
 | Contratos y código de decisión | `src/cupos.rs` |
 | Aplicación que invoca ese mismo núcleo | `src/servidor.rs` |
 | Prueba mecánica | Verus: `4 verified, 0 errors` |
@@ -76,6 +79,8 @@ Las operaciones válidas devuelven HTTP 200 con `aceptada`, `mensaje` y `datos`.
 ## Evidencias
 
 Los archivos `evidencias/iteracion2_*` registran las ejecuciones actuales y los hashes del código correspondiente. Los archivos sin ese prefijo documentan la primera versión (dos funciones, cuatro mutaciones). No deben interpretarse como resultados de la versión actual.
+
+Los resultados de la iteración 3 están en `evidencias/iteracion3_*`: conservan la verificación del núcleo, repiten integración y mutaciones y añaden mediciones de la nueva interfaz. Los resultados de la iteración 2 son históricos para su presentación anterior.
 
 El workflow de GitHub Actions está configurado para verificar cada push y pull request. Solo una ejecución efectivamente completada en Actions constituye evidencia de CI; el archivo YAML por sí solo no acredita un resultado.
 
