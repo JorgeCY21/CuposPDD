@@ -1,0 +1,42 @@
+name: Verificacion PDD
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Preparar versiones fijas de Rust y Verus
+        run: |
+          rustup toolchain install 1.100.0-x86_64-pc-windows-msvc --profile minimal
+          if ($LASTEXITCODE -ne 0) { throw 'Fallo al instalar Rust' }
+          New-Item -ItemType Directory -Path tools -Force | Out-Null
+          Invoke-WebRequest 'https://github.com/verus-lang/verus/releases/download/release/0.2026.11.29.f823b28/verus-0.2026.11.29.f823b28-x86-win.zip' -OutFile tools/verus.zip
+          Expand-Archive tools/verus.zip -DestinationPath tools
+      - name: Verificar el nucleo y compilar la aplicacion
+        run: |
+          .\tools\verus-x86-win\verus.exe --compile src/servidor.rs -o cupos-web.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Fallo de verificacion o compilacion' }
+          node --check web/app.js
+          if ($LASTEXITCODE -ne 0) { throw 'JavaScript invalido' }
+      - name: Comprobar integracion y persistencia
+        run: |
+          python scripts/probar_integracion.py
+          if ($LASTEXITCODE -ne 0) { throw 'Integracion fallida' }
+      - name: Comprobar sensibilidad de los contratos
+        run: |
+          python scripts/probar_mutaciones.py --verus tools/verus-x86-win/verus.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Mutaciones fallidas' }
