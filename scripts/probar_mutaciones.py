@@ -1,4 +1,4 @@
-"""Verifica el original y exige rechazo formal de cuatro defectos controlados."""
+"""Verifica el original y exige rechazo formal de seis defectos controlados."""
 import argparse
 import os
 from pathlib import Path
@@ -18,14 +18,16 @@ mutations = [
     ('aceptar_exceso_sin_actualizar', '(false, ocupados)', '(true, ocupados)'),
     ('reserva_sin_incremento', '(true, ocupados + cantidad)', '(true, ocupados)'),
     ('cancelacion_sin_decremento', '(true, ocupados - cantidad)', '(true, ocupados)'),
+    ('omitir_limite_por_grupo', 'if cantidad <= 5 { reservar', 'if true { reservar'),
+    ('cancelar_registro_inactivo', 'if activa {', 'if true {'),
 ]
 
 def run(path):
     return subprocess.run([str(verus), str(path)], capture_output=True, text=True, env=env, timeout=120)
 
 original = run(root / 'src' / 'cupos.rs')
-assert original.returncode == 0 and '2 verified, 0 errors' in original.stdout, original.stdout + original.stderr
-print('PASS: original - 2 verified, 0 errors')
+assert original.returncode == 0 and '4 verified, 0 errors' in original.stdout, original.stdout + original.stderr
+print('PASS: original - 4 verified, 0 errors')
 with tempfile.TemporaryDirectory(prefix='cupos-pdd-mutaciones-') as directory:
     for name, before, after in mutations:
         assert before in source
@@ -35,4 +37,4 @@ with tempfile.TemporaryDirectory(prefix='cupos-pdd-mutaciones-') as directory:
         output = result.stdout + result.stderr
         assert result.returncode != 0 and 'postcondition not satisfied' in output, output
         print(f'PASS: {name} - Verus rechazo el defecto por incumplir una postcondicion')
-print('RESULTADO: 4 de 4 mutaciones rechazadas. Los originales no se modificaron.')
+print('RESULTADO: 6 de 6 mutaciones rechazadas. Los originales no se modificaron.')

@@ -1,0 +1,16 @@
+{
+  "verus": "0.2026.11.29.f823b28",
+  "rust": "1.100.0-x86_64-pc-windows-msvc",
+  "comando": "verus --compile src/servidor.rs -o cupos-campus.exe",
+  "salida": "verification results:: 4 verified, 0 errors",
+  "sha256": {
+    "src/cupos.rs": "549398c60a6148db83c6cb6f310f53e6a70d3aa44ab812a6a5d5abfc08e8d6ee",
+    "src/servidor.rs": "4ca1675e31e1f90fc88cfcf4d6f3e1573f644f3e506215d1635c58e98ecfa8c4",
+    "web/index.html": "2059b099fab2777beffadd92ff19074cbac4a7810d25e67a1cae25dfe024186c",
+    "web/styles.css": "0375f8f879a752ea46344796eeb6a32d0b2f765015d3779453d57aed39df944d",
+    "web/app.js": "ca3aafbef45d2526136fa4ad0cf3c690ddb5bc56770dad9d3ce30b8255ccf256",
+    "scripts/probar_integracion.py": "83615585823be2c4390bdf3d2610b1599582cedf29bec0fff7c0f11afb7b46fd",
+    "scripts/probar_mutaciones.py": "74ccc4082551fbcb73518ba155b01c0c38e0c2a06616500429aeab994e8e35ec"
+  },
+  "alcance": "Solo cuatro funciones del nucleo; integracion e interfaz comprobadas empiricamente"
+}
