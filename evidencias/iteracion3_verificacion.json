@@ -1,0 +1,14 @@
+{
+  "verus": "0.2026.11.29.f823b28",
+  "comando": "verus --compile src/servidor.rs -o cupos-legible.exe",
+  "salida": "verification results:: 4 verified, 0 errors",
+  "nucleo_sin_cambios_desde_iteracion2": true,
+  "sha256": {
+    "src/cupos.rs": "549398c60a6148db83c6cb6f310f53e6a70d3aa44ab812a6a5d5abfc08e8d6ee",
+    "src/servidor.rs": "4ca1675e31e1f90fc88cfcf4d6f3e1573f644f3e506215d1635c58e98ecfa8c4",
+    "web/index.html": "bfe3d8087453fdbe75328dc222de67a9ff112f94d697533f79424edaaf1bf365",
+    "web/styles.css": "25b054f72f394c91604f8b18c7639598e32279c0ec92218e6c5c49308469c065",
+    "web/app.js": "01386853160e66469b2780a66a0af95d7f1710c3afc57ee5173ee9b2c3198cbd"
+  },
+  "interfaz": "Evidencia empirica de cinco tamanos; no probada formalmente"
+}

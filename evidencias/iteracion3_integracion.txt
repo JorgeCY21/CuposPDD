@@ -1,0 +1,11 @@
+PASS: tres talleres, trece reservas y recursos web servidos
+PASS: cero, exceso por grupo, limite u32 y falta de aforo rechazados
+PASS: entradas invalidas, duplicadas, mal codificadas y talleres inexistentes
+PASS: reserva con identidad, aislamiento entre talleres y doble cancelacion rechazada
+PASS: dos reservas simultaneas del ultimo cupo; solo una aceptada
+PASS: dos cancelaciones simultaneas del mismo ID; solo una libera cupos
+PASS: CSV con todos los registros, estados y nombres Unicode
+PASS: reservas, estados y actividad conservados al reiniciar
+PASS: fallo de guardado devuelve 500 sin confirmar cambios en memoria o archivo
+PASS: almacenamiento incoherente impide iniciar y se conserva para revision
+RESULTADO: todas las comprobaciones de integracion de la iteracion 2 pasaron.
