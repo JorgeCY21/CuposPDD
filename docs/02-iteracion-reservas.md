@@ -32,4 +32,8 @@ Un organizador debe poder seleccionar un taller, registrar a una persona respons
 Verus verifica el núcleo de decisión. La colección de talleres y reservas, la asociación por ID, el formato de archivo, el sistema de archivos, el protocolo HTTP, la serialización JSON y el navegador se validan mediante pruebas. La carga debe rechazar datos incoherentes en vez de descartar silenciosamente registros. No se afirma una prueba formal del almacenamiento o de la aplicación completa.
 
 ## Resultado
-Pendiente de ejecución al redactar este plan. Las evidencias de la iteración registrarán los resultados reales.
+Verus verificó cuatro funciones con cero errores. Se ejecutaron seis mutaciones y todas fueron rechazadas por incumplir postcondiciones. Las comprobaciones HTTP pasaron: límites, entradas inválidas, reserva con nombre Unicode, aislamiento entre talleres, doble cancelación, reserva concurrente del último cupo, cancelación concurrente, CSV, reinicio, error de guardado y rechazo de almacenamiento incoherente.
+
+En navegador se revisaron el catálogo, la reserva rechazada por aforo, una reserva válida, su cancelación, la búsqueda y el filtro con resultado vacío. Se inspeccionó la pantalla de escritorio y la disposición móvil. La integración y la interfaz siguen fuera de la demostración formal. Evidencias ejecutadas: `evidencias/iteracion2_*`.
+
+Se añadió un workflow de GitHub Actions que repite las comprobaciones. Su configuración no equivale a una ejecución exitosa; consultar el estado real en la pestaña Actions después de publicarlo.

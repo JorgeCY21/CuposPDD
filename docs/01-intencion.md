@@ -1,5 +1,7 @@
 # Cupos PDD: intención y alcance inicial
 
+Documento histórico de la primera iteración (contador agregado). La iteración actual de reservas identificadas y almacenamiento se especifica en `02-iteracion-reservas.md`.
+
 Estado: núcleo implementado y verificado con Verus (`2 verified, 0 errors`); integración HTTP comprobada y cuatro mutaciones rechazadas. La interfaz requiere revisión visual.
 
 ## Problema
