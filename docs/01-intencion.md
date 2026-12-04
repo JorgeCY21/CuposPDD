@@ -1,6 +1,6 @@
 # Cupos PDD: intención y alcance inicial
 
-Estado: especificación inicial y código propuesto; verificación pendiente de ejecutar.
+Estado: núcleo implementado y verificado con Verus (`2 verified, 0 errors`); integración HTTP comprobada y cuatro mutaciones rechazadas. La interfaz requiere revisión visual.
 
 ## Problema
 Un organizador de talleres necesita registrar reservas y cancelaciones sin sobrepasar el aforo ni dejar una ocupación negativa. Esta primera versión administra cantidades agregadas de un único taller; no administra identidades, pagos ni reservas individuales.
@@ -37,8 +37,8 @@ La demostración cubrirá las funciones reales reservar y cancelar. La interfaz,
 6. API: rechazar negativos, decimales, texto y enteros fuera de u32.
 7. Dos solicitudes concurrentes no deben consumir el mismo último cupo.
 
-## Evidencia pendiente
-Ejecutar Verus; registrar versión, comando, salida y hash de código. Compilar el mismo archivo verificado para integrarlo en la aplicación. Introducir mutaciones en copias temporales (rechazar una reserva válida, aceptar un exceso, sumar una cantidad incorrecta y alterar el estado al rechazar) y comprobar que Verus las rechaza por violar sus contratos. Ningún resultado se considera obtenido antes de su ejecución.
+## Evidencia ejecutada
+Consultar `evidencias/verificacion.txt`, `integracion.txt` y `mutaciones.txt`. La compilación del servidor incluye el mismo archivo del núcleo verificado. Las cuatro mutaciones ejecutadas rechazan una reserva válida, aceptan un rechazo sin actualizar la ocupación, omiten el incremento al reservar y omiten el decremento al cancelar. Todas fueron rechazadas por incumplir postcondiciones. Son cuatro controles de sensibilidad, no una cobertura exhaustiva de todas las posibles mutaciones.
 
 ## Referencias de trabajo
 - Microsoft Research. Formally verifying agent-written full-stack web apps with PDD Kit. https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/
