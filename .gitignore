@@ -2,3 +2,6 @@
 /target/
 *.exe
 *.pdb
+/data/
+/data-ui/
+*.bundle
