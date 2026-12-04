@@ -1,0 +1,6 @@
+PASS: pagina servida por HTTP
+PASS: reservas y cancelaciones en limites validos e invalidos
+PASS: cantidades cero rechazadas sin cambiar estado
+PASS: negativos, decimales, texto, fuera de rango y parametros ambiguos rechazados
+PASS: dos reservas concurrentes del ultimo cupo; solo una aceptada
+RESULTADO: todas las comprobaciones HTTP pasaron. La interfaz visual requiere revision en navegador.
