@@ -1,0 +1,6 @@
+PASS: original - 2 verified, 0 errors
+PASS: rechazar_reserva_valida - Verus rechazo el defecto por incumplir una postcondicion
+PASS: aceptar_exceso_sin_actualizar - Verus rechazo el defecto por incumplir una postcondicion
+PASS: reserva_sin_incremento - Verus rechazo el defecto por incumplir una postcondicion
+PASS: cancelacion_sin_decremento - Verus rechazo el defecto por incumplir una postcondicion
+RESULTADO: 4 de 4 mutaciones rechazadas. Los originales no se modificaron.
